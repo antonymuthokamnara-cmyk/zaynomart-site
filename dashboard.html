@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaynomart Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Zaynomart Technologies - Admin Dashboard</h1>
+    <div class="header-actions">
+      <button id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+      <li><a href="account.html">Account</a></li>
+      <li><a href="#overview" class="nav-link active">Dashboard</a></li>
+      <li><a href="#products" class="nav-link">Manage Products</a></li>
+      <li><a href="#orders" class="nav-link">Manage Orders</a></li>
+      <li><a href="#users" class="nav-link">Customers</a></li>
+      <li><a href="#messages" class="nav-link">Messages</a></li>
+      <li><a href="#settings" class="nav-link">Settings</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Dashboard Overview -->
+    <section id="overview">
+      <h2>Dashboard Overview</h2>
+      <div class="cards">
+        <div class="card">📦 Products: <span id="product-count">0</span></div>
+        <div class="card">🛒 Orders: <span id="order-count">0</span></div>
+        <div class="card">👤 Users: <span id="user-count">0</span></div>
+        <div class="card">💰 Sales: KES <span id="total-sales">0</span></div>
+      </div>
+      <canvas id="salesChart" width="400" height="200"></canvas>
+    </section>
+
+    <!-- Manage Products -->
+    <section id="products" class="hidden">
+      <h2>Manage Products</h2>
+      <button id="add-product-btn">Add New Product</button>
+      <form id="add-product-form" class="hidden">
+        <input type="text" placeholder="Product Name" id="product-name" required />
+        <input type="number" placeholder="Price" id="product-price" required />
+        <input type="text" placeholder="Image URL" id="product-image" required />
+        <input type="text" placeholder="Category" id="product-category" required />
+        <input type="number" placeholder="Stock Quantity" id="product-stock" required />
+        <button type="submit">Add Product</button>
+      </form>
+      <div id="product-list"></div>
+    </section>
+
+    <!-- Manage Orders -->
+    <section id="orders" class="hidden">
+      <h2>Manage Orders</h2>
+      <div id="order-list"></div>
+    </section>
+
+    <!-- Customers -->
+    <section id="users" class="hidden">
+      <h2>Customer Accounts</h2>
+      <div id="user-list"></div>
+    </section>
+
+    <!-- Messages -->
+    <section id="messages" class="hidden">
+      <h2>Messages</h2>
+      <p>💬 WhatsApp: <a href="https://wa.me/254100846886" target="_blank">Chat with Customers</a></p>
+      <p>📧 Email: <a href="mailto:support@zaynomart.com">support@zaynomart.com</a></p>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="hidden">
+      <h2>Admin Settings</h2>
+      <form>
+        <label>Username: <input type="text" value="admin" /></label><br />
+        <label>Email: <input type="email" value="admin@zaynomart.com" /></label><br />
+        <label>Password: <input type="password" placeholder="New Password" /></label><br />
+        <button type="submit">Update</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+     <p>&copy; @zaynomarttech were your taste is turned.</p>
+  </footer>
+
+  <script>
+    const ctx = document.getElementById('salesChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [{
+          label: 'Daily Sales (KES)',
+          data: [12000, 9500, 15000, 18000, 20000, 22000, 17000],
+          backgroundColor: 'rgba(54, 162, 235, 0.6)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: true }, tooltip: { enabled: true } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script><script src="theme.js"></script>
+
+
+</body>
+</html>

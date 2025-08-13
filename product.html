@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zaynomart - Products</title>
+  <link rel="stylesheet" href="product.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>Zaynomart Technologies</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="product.html" class="active">Products</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="cart.html">Cart</a>
+      <a href="account.html">Account</a>
+        <li><a href="dashboard.html">Admin Dashboard</a></li>
+    </nav>
+  </header>
+
+  <main>
+    <section id="products">
+      <h2>Our Products</h2>
+      <div class="product-grid" id="product-list">
+        <!-- JavaScript will populate products -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; @Zaynomarttech where your taste is turned.</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Men's T-Shirt", price: 1500, image: "d6c38ad1-d74f-4629-97d5-a80b5e7a12ad.jpeg" },
+      { id: 2, name: "Women's Dress", price: 2500, image: "Ladies dresses at ksh_300.jpeg" },
+      { id: 3, name: "Gaming Supplement", price: 45000, image: "b059f122-b6c1-4426-be95-5d90e935d9c2.jpeg" },
+      { id: 4, name: "Daily meals", price: 900, image: "In 2024, office lunch trends are changing a lot… (1).jpeg" },
+      { id: 5, name: "Smartphone", price: 25000, image: "Celular Xiaomi Redmi 10 (1).jpeg" },
+      { id: 6, name: "Laptop", price: 65000, image: "Macbook pro m1 16gb 512ssd.jpeg" },
+      { id: 7, name: "Havit Speakers", price: 5000, image: "eaa3a600-4c1b-4397-925e-320acaa7a544.jpeg" }
+    ];
+
+    const productList = document.getElementById('product-list');
+
+    // Render products
+    products.forEach(product => {
+      const item = document.createElement('div');
+      item.classList.add('product-item');
+
+      item.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <h3>${product.name}</h3>
+        <p>KES ${product.price}</p>
+        <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+      `;
+
+      productList.appendChild(item);
+    });
+
+    // Handle Add to Cart button clicks
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('add-to-cart')) {
+        const id = parseInt(e.target.getAttribute('data-id'));
+        const product = products.find(p => p.id === id);
+        addToCart(product);
+      }
+    });
+
+    // Save product to localStorage
+    function addToCart(product) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${product.name} has been added to your cart!`);
+    }
+  </script>
+<script src="theme.js"></script>
+
+</body>
+</html>

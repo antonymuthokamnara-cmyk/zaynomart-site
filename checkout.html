@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zaynomart - Checkout</title>
+  <link rel="stylesheet" href="checkout.css"/>
+</head>
+<body>
+
+<header>
+  <h1>Zaynomart Checkout</h1>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="checkout.html" class="active">Checkout</a>
+    <a href="account.html">Account</a>
+      <li><a href="dashboard.html">Admin Dashboard</a></li>
+  </nav>
+</header>
+
+<main>
+  <section id="checkout-section">
+    <h2>Complete Your Order</h2>
+
+    <form id="checkout-form">
+      <label>Full Name:</label>
+      <input type="text" id="fullName" required />
+
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" placeholder="07XXXXXXXX" required />
+
+      <label>Delivery Address:</label>
+      <textarea id="address" placeholder="Street, City, Landmark" required></textarea>
+
+      <label>Payment Method:</label>
+      <select id="paymentMethod" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="mpesa">M-Pesa</option>
+        <option value="paypal">PayPal</option>
+        <option value="cod">Cash on Delivery</option>
+      </select>
+
+      <div id="mpesa-instructions" style="display:none;">
+        <p><strong>M-Pesa Paybill Number:</strong> <span style="color:green;">0100846886</span></p>
+        <p>Use your name as the account reference.</p>
+      </div>
+
+      <div id="paypal-instructions" style="display:none;">
+        <p>You will be redirected to PayPal to complete your payment.</p>
+        <!-- PayPal button placeholder -->
+        <button type="button" id="paypalBtn">Pay with PayPal</button>
+      </div>
+
+      <h3 id="orderTotal">Total: KES 0</h3>
+
+      <button type="submit" id="placeOrderBtn">Place Order</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; @Zaynomarttech where your taste is turned.</p>
+</footer>
+
+<script src="checkout.js"></script>
+</body><script src="theme.js"></script>
+
+</html>
